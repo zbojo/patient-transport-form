@@ -1,0 +1,43 @@
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: none;
+  }
+
+  .layout,
+  .preview {
+    display: block;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .panel,
+  .preview h2,
+  [data-print-side="front"] .sheet-frame--back,
+  [data-print-side="back"] .sheet-frame--front {
+    display: none;
+  }
+
+  .sheet-frame {
+    aspect-ratio: auto;
+    width: 297mm;
+    height: 210mm;
+    margin: 0;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .sheet-frame .sheet {
+    transform: none;
+  }
+
+  [data-print-side="both"] .sheet-frame--front {
+    break-after: page;
+  }
+}

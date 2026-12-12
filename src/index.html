@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Vyplnenie a obojstranná tlač tlačiva Príkaz na dopravu zo zdravotných dôvodov.">
+  <title>Príkaz na dopravu</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/card.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <main class="layout">
+    <form class="panel" id="order-form" autocomplete="off">
+      <header class="panel__header">
+        <h1>Príkaz na dopravu</h1>
+        <p>Vyplňte raz, vytlačia sa 4 rovnaké kartičky na A4. Údaje pacienta sa nikam neodosielajú ani neukladajú.</p>
+      </header>
+
+      <fieldset>
+        <legend>Pacient</legend>
+        <label class="field">Meno a priezvisko
+          <input name="patientName">
+        </label>
+        <div class="field-row">
+          <label class="field">Rodné číslo
+            <input name="birthNumber" inputmode="numeric" maxlength="20">
+          </label>
+          <label class="field">Kód poisťovne
+            <input name="insurerCode" inputmode="numeric" list="insurers" maxlength="10">
+          </label>
+        </div>
+        <datalist id="insurers">
+          <option value="24">Dôvera</option>
+          <option value="25">VšZP</option>
+          <option value="27">Union</option>
+        </datalist>
+        <label class="field">Bydlisko
+          <input name="address">
+        </label>
+        <label class="field">Kód (MKCH 10)
+          <input name="diagnosisCode" maxlength="20">
+        </label>
+        <div class="field" role="group" aria-labelledby="person-state-label">
+          <span id="person-state-label">Osoba je</span>
+          <div class="choices">
+            <label><input type="checkbox" name="personState" value="walking"> chodiaca</label>
+            <label><input type="checkbox" name="personState" value="sitting"> sediaca</label>
+            <label><input type="checkbox" name="personState" value="lying"> ležiaca</label>
+            <label><input type="checkbox" name="personState" value="escorted"> so sprievodcom</label>
+          </div>
+          <small>Označte, čo platí. Ostatné možnosti sa prečiarknu.</small>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Sprievodca</legend>
+        <label class="field">Meno sprievodcu
+          <input name="escortName">
+        </label>
+        <label class="field">Odôvodnenie dopravy sprievodcu
+          <input name="escortReason">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Doprava</legend>
+        <div class="field-row">
+          <label class="field">Deň pristavenia
+            <input type="date" name="pickupDate">
+          </label>
+          <label class="field">Hodina
+            <input type="time" name="pickupTime">
+          </label>
+        </div>
+        <label class="field">Miesto pristavenia
+          <input name="pickupPlace">
+        </label>
+        <label class="field">Doprava z
+          <input name="transportFrom">
+        </label>
+        <label class="field">Doprava do
+          <input name="transportTo">
+        </label>
+        <div class="field" role="group" aria-labelledby="vehicle-type-label">
+          <span id="vehicle-type-label">Druh vozidla</span>
+          <div class="choices">
+            <label><input type="checkbox" name="vehicleType" value="rlp"> RLP</label>
+            <label><input type="checkbox" name="vehicleType" value="rzp"> RZP</label>
+            <label><input type="checkbox" name="vehicleType" value="dzs"> DZS</label>
+            <label><input type="checkbox" name="vehicleType" value="infectious"> infekčné</label>
+          </div>
+        </div>
+        <label class="field">Z dôvodu
+          <textarea name="transportReason" rows="3"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Lekár</legend>
+        <div class="field-row">
+          <label class="field">Dátum
+            <input type="date" name="issueDate">
+          </label>
+          <label class="field">Kód lekára / oddelenia
+            <input name="doctorCode">
+          </label>
+        </div>
+      </fieldset>
+
+      <details class="group">
+        <summary>Zadná strana – Dopravu vykonal (voliteľné)</summary>
+        <p>Nevyplnené políčka zostanú prázdne na dopísanie rukou.</p>
+        <label class="field">Dopravná organizácia
+          <input name="organization">
+        </label>
+        <label class="field">Posádka vozidla
+          <input name="crew">
+        </label>
+        <div class="field-row">
+          <label class="field">Kód vozidla
+            <input name="vehicleCode">
+          </label>
+          <label class="field">EČV
+            <input name="licensePlate">
+          </label>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary>Nastavenie tlače</summary>
+        <label class="field">Čo vytlačiť
+          <select name="printSide" data-setting>
+            <option value="both">Obe strany</option>
+            <option value="front">Len prednú stranu</option>
+            <option value="back">Len zadnú stranu</option>
+          </select>
+        </label>
+        <label class="choice"><input type="checkbox" name="cutLines" data-setting checked> Čiary na strihanie</label>
+        <p>Ak zadná strana nelícuje presne, posuňte ju o nameraný rozdiel.</p>
+        <div class="field-row">
+          <label class="field">Vpravo (mm)
+            <input type="number" name="backOffsetX" data-setting value="0" min="-5" max="5" step="0.5">
+          </label>
+          <label class="field">Nadol (mm)
+            <input type="number" name="backOffsetY" data-setting value="0" min="-5" max="5" step="0.5">
+          </label>
+        </div>
+      </details>
+
+      <footer class="panel__footer">
+        <p class="warning" id="overflow-warning" role="status" hidden></p>
+        <div class="actions">
+          <button type="button" class="button button--primary" id="print-button">Tlačiť</button>
+          <button type="button" class="button" id="clear-button">Vymazať údaje</button>
+        </div>
+        <p>V okne tlače nastavte: A4 na šírku, mierka 100 %, obojstranne, <strong>otáčať po kratšej strane</strong>.</p>
+      </footer>
+    </form>
+
+    <section class="preview" aria-label="Náhľad tlače">
+      <h2>Predná strana</h2>
+      <div class="sheet-frame sheet-frame--front">
+        <div class="sheet" data-sheet="front"></div>
+      </div>
+      <h2>Zadná strana</h2>
+      <div class="sheet-frame sheet-frame--back">
+        <div class="sheet" data-sheet="back"></div>
+      </div>
+    </section>
+  </main>
+
+  <template id="front-card">
+    <article class="card card--front">
+      <div class="card__frame">
+        <h3 class="card__title">Príkaz na dopravu zo zdravotných dôvodov</h3>
+        <div class="row"><span>Meno a priezvisko osoby</span><span class="value" data-field="patientName"></span></div>
+        <div class="row">
+          <span>Rodné číslo (č. poistenca)</span><span class="value value--wide" data-field="birthNumber"></span>
+          <span>kód zdravotnej poisťovne</span><span class="value" data-field="insurerCode"></span>
+        </div>
+        <div class="row"><span>Bydlisko</span><span class="value" data-field="address"></span></div>
+        <div class="row"><span>Deň, hodina a miesto pristavenia vozidla</span><span class="value" data-field="pickup"></span></div>
+        <div class="row">
+          <span>Kód (MKCH 10)</span><span class="value" data-field="diagnosisCode"></span>
+          <span class="options">
+            <span>Osoba je:</span>
+            <span><span data-group="personState" data-option="walking">chodiaca</span> *)</span>
+            <span><span data-group="personState" data-option="sitting">sediaca</span> *)</span>
+            <span><span data-group="personState" data-option="lying">ležiaca</span> *)</span>
+            <span><span data-group="personState" data-option="escorted">so sprievodcom</span> *)</span>
+          </span>
+        </div>
+        <div class="row"><span>Odôvodnenie dopravy sprievodcu</span><span class="value" data-field="escortReason"></span></div>
+        <div class="row"><span>Meno sprievodcu</span><span class="value" data-field="escortName"></span></div>
+        <div class="row">
+          <span>Doprava z</span><span class="value" data-field="transportFrom"></span>
+          <span>do</span><span class="value" data-field="transportTo"></span>
+        </div>
+        <div class="row">
+          <span class="options">
+            <span>Druh vozidla:</span>
+            <span><span data-group="vehicleType" data-option="rlp">RLP</span> *)</span>
+            <span><span data-group="vehicleType" data-option="rzp">RZP</span> *)</span>
+            <span><span data-group="vehicleType" data-option="dzs">DZS</span> *)</span>
+            <span><span data-group="vehicleType" data-option="infectious">infekčné</span> *)</span>
+          </span>
+        </div>
+        <div class="row"><span>Z dôvodu (uviesť slovné odôvodnenie, článok, bod a písm. podľa odborného usmernenia MZSR č.3, uverejne-</span></div>
+        <div class="reason">
+          <div class="row"><span>ného vo vestníku MZ SR čiastka 1-4/2001):</span><span class="value"></span></div>
+          <div class="row"><span class="value"></span></div>
+          <p class="reason__text" data-fit="transportReason"><span class="reason__spacer" aria-hidden="true">ného vo vestníku MZ SR čiastka 1-4/2001):</span><span data-field="transportReason"></span></p>
+        </div>
+        <div class="row row--date"><span>Dátum</span><span class="value" data-field="issueDate"></span></div>
+        <div class="signatures">
+          <div><span class="value" data-field="doctorCode"></span>Kód odosielajúceho lekára / oddelenia</div>
+          <div><span class="value"></span>meno, podpis, odtlačok pečiatky ošetrujúceho lekára</div>
+        </div>
+      </div>
+      <p class="card__note">*) Nehodiace sa prečiarknuť</p>
+    </article>
+  </template>
+
+  <template id="back-card">
+    <article class="card card--back">
+      <div class="card__frame">
+        <h3 class="card__title">Dopravu vykonal</h3>
+        <div class="row">
+          <span>Dopravná organizácia</span><span class="value value--wide" data-field="organization"></span>
+          <span>Identif. čís. jazdy</span><span class="value"></span>
+        </div>
+        <div class="row"><span>Posádka vozidla</span><span class="value" data-field="crew"></span></div>
+        <div class="row">
+          <span>Kód vozidla</span><span class="value" data-field="vehicleCode"></span>
+          <span>EČV</span><span class="value" data-field="licensePlate"></span>
+        </div>
+        <div class="row"><span>Priebeh prepravy:</span></div>
+        <div class="row">
+          <span>čas prijatia adresy posádkou</span><span class="value"></span>
+          <span>čas pristavenia vozidla</span><span class="value"></span>
+        </div>
+        <div class="row">
+          <span>čas prevzatia osoby</span><span class="value"></span>
+          <span>čas odovzdania osoby</span><span class="value"></span>
+        </div>
+        <div class="row"><span>záznam o použití ZVZ</span><span class="value"></span></div>
+        <div class="row">
+          <span>Počet prevezených</span><span class="value"></span>
+          <span>Počet km</span><span class="value"></span>
+        </div>
+        <div class="row row--last"><span>Pacienta prevzal</span><span class="value"></span></div>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
