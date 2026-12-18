@@ -138,13 +138,15 @@
             <option value="back">Len zadnú stranu</option>
           </select>
         </label>
-        <label class="field">Veľkosť písma vyplnených údajov
-          <select name="fontSize" data-setting>
-            <option value="8">Malé (8 pt)</option>
-            <option value="9.5" selected>Normálne (9,5 pt)</option>
-            <option value="11">Veľké (11 pt)</option>
-          </select>
-        </label>
+        <div class="field">
+          <label for="font-size">Veľkosť písma vyplnených údajov (pt)</label>
+          <div class="stepper">
+            <button type="button" class="button" data-step="-0.5" aria-label="Zmenšiť písmo">−</button>
+            <input type="number" id="font-size" name="fontSize" data-setting value="9.5" min="6" max="12" step="0.5" inputmode="decimal">
+            <button type="button" class="button" data-step="0.5" aria-label="Zväčšiť písmo">+</button>
+          </div>
+          <small>Predvolené 9,5 pt. Dlhý text sa aj tak zmenší, aby sa zmestil.</small>
+        </div>
         <label class="choice"><input type="checkbox" name="cutLines" data-setting checked> Čiary na strihanie</label>
         <p>Ak zadná strana nelícuje presne, posuňte ju o nameraný rozdiel.</p>
         <div class="field-row">

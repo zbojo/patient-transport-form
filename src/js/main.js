@@ -2,7 +2,9 @@ import { createCards, renderCards } from "./cards.js";
 import { formatBirthNumber, todayIso } from "./format.js";
 import { readOrder } from "./order.js";
 import { initPreview } from "./preview.js";
-import { applySettings, loadSettings, saveSettings } from "./settings.js";
+import {
+  FONT_SIZE_LIMITS_PT, applySettings, loadSettings, readFontSize, saveSettings,
+} from "./settings.js";
 
 const OVERFLOW_LABELS = {
   patientName: "Meno a priezvisko",
@@ -27,7 +29,7 @@ const form = document.getElementById("order-form");
 const warning = document.getElementById("overflow-warning");
 
 function update() {
-  const overflowing = renderCards(readOrder(form), Number(form.elements.fontSize.value));
+  const overflowing = renderCards(readOrder(form), readFontSize(form));
   const labels = overflowing.map((name) => OVERFLOW_LABELS[name] ?? name);
   warning.hidden = labels.length === 0;
   warning.textContent = labels.length ? `Text sa nezmestí, skráťte ho: ${labels.join(", ")}` : "";
@@ -54,6 +56,19 @@ form.addEventListener("input", (event) => {
 
 form.elements.birthNumber.addEventListener("change", ({ target }) => {
   target.value = formatBirthNumber(target.value);
+});
+
+for (const button of form.querySelectorAll("[data-step]")) {
+  button.addEventListener("click", () => {
+    const input = form.elements.fontSize;
+    const size = readFontSize(form) + Number(button.dataset.step);
+    input.value = Math.max(FONT_SIZE_LIMITS_PT.min, Math.min(FONT_SIZE_LIMITS_PT.max, size));
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+}
+
+form.elements.fontSize.addEventListener("change", ({ target }) => {
+  target.value = readFontSize(form);
 });
 
 document.getElementById("print-button").addEventListener("click", () => window.print());

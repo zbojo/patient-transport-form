@@ -1,5 +1,7 @@
 const STORAGE_KEY = "print-settings";
 const MAX_OFFSET_MM = 5;
+const DEFAULT_FONT_SIZE_PT = 9.5;
+export const FONT_SIZE_LIMITS_PT = { min: 6, max: 12 };
 
 function settingInputs(form) {
   return [...form.querySelectorAll("[data-setting]")];
@@ -8,6 +10,12 @@ function settingInputs(form) {
 function readOffset(input) {
   const value = input.valueAsNumber || 0;
   return `${Math.max(-MAX_OFFSET_MM, Math.min(MAX_OFFSET_MM, value))}mm`;
+}
+
+export function readFontSize(form) {
+  const value = form.elements.fontSize.valueAsNumber;
+  if (Number.isNaN(value)) return DEFAULT_FONT_SIZE_PT;
+  return Math.max(FONT_SIZE_LIMITS_PT.min, Math.min(FONT_SIZE_LIMITS_PT.max, value));
 }
 
 export function loadSettings(form) {
