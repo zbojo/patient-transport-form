@@ -13,14 +13,14 @@ export function createCards() {
 }
 
 // Fills all cards and returns names of fields that do not fit.
-export function renderCards({ fields, options }) {
+export function renderCards({ fields, options }, maxSizePt) {
   const overflowing = new Set();
 
   for (const element of document.querySelectorAll("[data-field]")) {
     const name = element.dataset.field;
     element.textContent = fields[name];
     const container = element.closest("[data-fit]") ?? element;
-    if (!fitText(element, container)) overflowing.add(name);
+    if (!fitText(element, container, maxSizePt)) overflowing.add(name);
   }
 
   // Unselected options are struck out once the group has a selection.

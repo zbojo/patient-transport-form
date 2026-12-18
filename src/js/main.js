@@ -27,7 +27,7 @@ const form = document.getElementById("order-form");
 const warning = document.getElementById("overflow-warning");
 
 function update() {
-  const overflowing = renderCards(readOrder(form));
+  const overflowing = renderCards(readOrder(form), Number(form.elements.fontSize.value));
   const labels = overflowing.map((name) => OVERFLOW_LABELS[name] ?? name);
   warning.hidden = labels.length === 0;
   warning.textContent = labels.length ? `Text sa nezmestí, skráťte ho: ${labels.join(", ")}` : "";
@@ -48,9 +48,8 @@ form.addEventListener("input", (event) => {
   if (event.target.matches("[data-setting]")) {
     applySettings(form);
     saveSettings(form);
-  } else {
-    update();
   }
+  update();
 });
 
 form.elements.birthNumber.addEventListener("change", ({ target }) => {
